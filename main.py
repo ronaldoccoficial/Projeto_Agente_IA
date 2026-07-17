@@ -1,23 +1,23 @@
-from agente.roteirista import criar_roteiro
+from agente.roteirista import Roteirista
+import os
 
-print("========== AGENTE IA ==========")
-print("1 - Criar roteiro")
-print("2 - Sair")
+tema = input("Digite um tema: ")
 
-opcao = input("Escolha uma opção: ")
+roteirista = Roteirista()
 
-if opcao == "1":
-    tema = input("Digite o tema do vídeo: ")
+roteiro = roteirista.criar_roteiro(tema)
 
-    roteiro = criar_roteiro(tema)
+os.makedirs("roteiros", exist_ok=True)
 
-    with open(f"roteiros/{tema}.txt", "w", encoding="utf-8") as arquivo:
-        arquivo.write(roteiro)
+nome = tema.lower().replace(" ", "_") + ".txt"
 
-    print("✅ Roteiro criado com sucesso!")
+caminho = os.path.join("roteiros", nome)
 
-elif opcao == "2":
-    print("Até a próxima!")
+with open(caminho, "w", encoding="utf-8") as arquivo:
+    arquivo.write(roteiro)
 
-else:
-    print("❌ Opção inválida.")
+print()
+
+print("✅ Roteiro criado!")
+
+print(f"📂 Salvo em {caminho}")

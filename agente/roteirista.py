@@ -1,15 +1,13 @@
-def criar_roteiro(tema):
-    roteiro = f"""
-Título: {tema}
+from providers.gemini import gerar_resposta
 
-Introdução:
-Hoje vamos falar sobre {tema}.
 
-Desenvolvimento:
-Este é um roteiro criado pelo agente.
+class Roteirista:
 
-Final:
-Obrigado por assistir!
-"""
+    def criar_roteiro(self, tema):
 
-    return roteiro
+        with open("prompts/roteiro.txt", "r", encoding="utf-8") as arquivo:
+            prompt = arquivo.read()
+
+        prompt = prompt.replace("{tema}", tema)
+
+        return gerar_resposta(prompt)
